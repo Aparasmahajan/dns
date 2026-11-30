@@ -259,6 +259,33 @@ The local dev versions below are **actual**, not just planned:
 - Users: admin / `Admin@Portal2026`; 140122 Pravez and 140123 Abhash (local R+W); 140124 Anoop Tiwari and 140125 Rahul KP (LDAP, to be granted Checker); 140126 Paras Mahajan (LDAP, raises an access request). The password for all the numbered users is `12345677`.
 - Partitions: Internet_Banking, Core_Banking, UPI_Payments.
 
+**Branch `all` (30-Nov-2026): all record types + real F5 adapter**
+
+Branch `all` exists in the workspace repo, `portal/` (pushed: `0469114`) and `f5-simulator/` (local only: `c65e4fd`, no remote).
+It is **not merged** into `addn` / `dev`. The extra types go beyond the confirmed scope (A, PTR, IPv4: DR-013, DR-024, DR-059),
+so they need Starlight's written scope confirmation before they ship.
+- **Record types:** A, AAAA, CNAME, MX, TXT, NS, SRV, PTR (IPv4 and IPv6, `ip6.arpa`). Migration **V5** widens the type
+  CHECK and adds `dns_record.rdata` (JSONB values in presentation form: MX `10 mail.x`, SRV `10 5 5060 sip.x`, TXT text, NS host,
+  CNAME target). A / AAAA / PTR keep `ips`. IPv6 is stored in canonical form (RFC 5952).
+- **Rules:** CNAME cannot share its name with other records, and no record can be added at a CNAME's name; CNAME loops and chains over
+  16 are refused (RFP J1.6); MX/SRV/TXT/NS formats checked; SRV owner must be `_service._proto.domain`; TXT ≤ 255 characters per value.
+- **UI:** record type picker, per-type value inputs, type filter on the records list, type-aware drawer / compare / request diff.
+- **Real F5 adapter `BigIpProvisioner` (`F5_MODE=bigip`):** iControl REST with tokens (renewed, re-sign-in on 401), TLS verify or lab
+  trust-all (`F5_VERIFY_TLS=false`), per site write → read-back → compare → `sys config save`; per-site results with F5's message.
+  The live drift check (before rollback) now really reads F5. The health panel shows UP / DOWN.
+  - A / AAAA / CNAME → GTM **Wide IP** + pool `portal_<type>_<name>` (A / AAAA members = virtual servers `ip4_…` / `ip6_…` on one
+    generic-host server `portal_static`; CNAME members = static targets; TTL = pool TTL). Done in an iControl REST transaction.
+  - PTR, MX, TXT, NS, SRV → **ZoneRunner** records via `/mgmt/tm/util/bash` running `nsupdate` / `dig` on the local BIND
+    (`F5_ZONERUNNER=true`). ZoneRunner has no REST API (K14724629); util/bash needs an Administrator account with advanced shell,
+    so this needs SBI IS review before production. The zones must exist in ZoneRunner.
+  - This is the **working object model**; DR-036 / DR-037 / DR-038 (how SBI's records live on F5) are still open. Applies to every
+    site (PER_SITE, idempotent), so it works with or without a sync group (DR-039 / DR-050 not coded).
+- **Simulator:** CNAME Wide IPs/pools and a ZoneRunner emulation (nsupdate / dig through util/bash); 15/15 simulator tests.
+- **Tests (30-Nov):** 8 backend unit tests (validator, F5 name mapping); `portal/scripts/test_record_types.py` = portal API → F5 →
+  read back from F5 directly, for every type at DC, DR and AZ, plus rules and drift: **133/133 against the simulator**.
+  **Not yet run against the real lab BIG-IP** (10.1.1.5 is only reachable from the lab laptop): README §5 has the steps; create
+  the ZoneRunner zones the script prints first, or use `TEST_TYPES=A,AAAA,CNAME`.
+
 **Tests and other code**
 - **End-to-end test, 20-Nov-2026 (Linux laptop, Docker Desktop): 55 of 55 checks passed** through NGINX on http://localhost:8088,
   with Java 21.0.13, PostgreSQL 16.16, migrations V1–V4, sample data and the mock LDAP. Covered: front door (headers, CSRF,
@@ -381,7 +408,9 @@ All 12 SBI queries and 12 F5 internal confirmations in the 29-Jul-2026 workbook 
 | Deliverable | Where | Status |
 |---|---|---|
 | SBOM (Bank format) | `mail 13 Nov 2026/SBI_SBOM_DNS_Portal.docx/.pdf` | **Rebuilt 13-Nov** (the 06-Nov real-version file was never saved; `analysis/sbom/` holds only the requirements-stage draft). 21 pages, 10 components with real dev-build versions: Portal 0.1.0, React 18.3.1, Spring Boot 3.4.1, Temurin 21.0.13+9, PostgreSQL 16.15, NGINX 1.27.5, Fluent Bit 3.1.9; Patroni, Vault/KMS, RHEL 9 planned. JAR SHA-256 `cc5b992a…b88`. Annex A = 76 back-end Java libraries with licences; Annex B = 10 front-end runtime packages. Release and EOL dates checked 13-Nov (Spring Boot 3.4 OSS support ended 31-Dec-2025, commercial ends 31-Dec-2026; NGINX 1.27 ended 24-Jun-2025; Fluent Bit 3.1 ended 12-Feb-2025; PostgreSQL 16.16 out 12-Nov-2026; Temurin 21 supported to 31-Dec-2029). Lists known CVEs (Spring Security CVE-2025-22228, Tomcat CVE-2025-24813, Logback CVE-2024-12798/12801, pgjdbc CVE-2025-49146, react-router-dom 6.28.0 advisories). **No full vulnerability scan yet; container image digests missing** (Docker didn't start) |
+| **Decision / Open Point Register** | `governance/F5-DNS-Portal-Decision-Register-v1.0.xlsx` | 25-Nov, v1.0, 76 items (all B, F, D items, every 03–09 Nov decision, the 19-Nov meeting input, review-mail points, LLD gaps). Created after the 25-Nov review mail. **All 03–09 Nov decisions were confirmed verbally by SBI only: status Working Assumption until written evidence via Starlight.** Rows are never deleted |
 | High-Level Design | `docs/F5-DNS-Portal-HLD-v1.0.docx/.pdf` | 23-Nov, v1.0, 25 pages. Follows Proposal v2.1 Figures 1–4 (redrawn; section 17 lists matches and updates; Appendix B reproduces the proposal figures). Deployment, logical layers, lifecycle, integrations, security, HA/DR failover sequence, RACI, decision register D1–D10. The internal `docs/…-v2.1` and the external v2.1 have byte-identical figures |
+| Low-Level Design v1.1 | `docs/F5-DNS-Portal-LLD-v1.1.docx/.pdf` | 25-Nov, v1.1, 37 pages, 11 diagrams. Supersedes v1.0 (kept). Status tag + register IDs (DR-xxx) on every item; 03–09 Nov decisions shown as Working Assumptions (verbal only). Adds: state-transition matrix (9.7, DR-060), durable per-site execution with PARTIAL/UNKNOWN and operator recovery (12.4, DR-055), F5 adapter boundary rules and `F5_EXECUTION_STRATEGY` default PER_SITE (12.2, DR-039/050 not coded), inventory sync/reconciliation (13, DR-054), HA/DR controller LLD + PostgreSQL HA proposal Patroni/etcd/pgBackRest (14, DR-056/057), extensible record model (7.6, DR-058), production deployment design (15, DR-065), UAT dependencies and simulator scope (19). Open points kept only in the register (20). No Azalio. Generator: `~/.cache/lld-build/build_lld11.js` |
 | Low-Level Design | `docs/F5-DNS-Portal-LLD-v1.0.docx/.pdf` | 23-Nov, v1.0, 33 pages, 9 diagrams. Describes the built portal (from the code, 0.1.0, V1–V4) and the planned F5 integration design; cites the external Proposal v2.1 / Requirements v1.0; no Azalio. Draft for review |
 | Development timeline | `mail 13 Nov 2026/F5-DNS-Portal-Development-Timeline-v1.0` | 13-Nov, tentative, 16-Nov → 31-Dec-2026 (see decision log) |
 | Status mail | `mail 13 Nov 2026/mail-13-Nov-2026.html` | 13-Nov draft; the user's final text is in chat, the HTML still has the timeline section |
@@ -428,7 +457,9 @@ Planning W1–W4 · Design W3–W7 (sign-off end W6) · Build/Integration W6–W
 - [ ] Update `portal/README.md` for the Auditor level and migrations V3–V4.
 - [ ] SBOM: add container image digests and a full vulnerability scan (Trivy / OWASP Dependency-Check) once Docker is running; note that HashiCorp Vault is **not open source** (Business Source License since Aug-2023; OpenBao is the MPL-2.0 open-source fork) if a dedicated Vault is chosen (B15).
 - [ ] F5 integration (handover §5–7): execution state machine, per-site idempotency, and `F5Provisioner` behind `F5_MODE`.
-- [ ] Build IPv6 / AAAA (DNS-02) before the F5 mapping; add portal API tests to the repo.
+- [x] IPv6 / AAAA, CNAME, MX, TXT, NS, SRV and the real BIG-IP adapter built on branch `all` (30-Nov), 133/133 against the simulator.
+- [ ] **Run `portal/scripts/test_record_types.py` on the lab laptop against the real BIG-IP** (README §5); fix what differs and correct the simulator.
+- [ ] Ask Starlight in writing whether AAAA / CNAME / MX / TXT / NS / SRV are in scope before merging `all` (DR-024, DR-059); raise util/bash for ZoneRunner with SBI IS.
 - [ ] Update the LB prerequisites and queries for v2.2 (local VIP + 2 nodes per site), then mail the LB team.
 - [x] SBOM filled with the real dev-build versions (06-Nov; file lost, rebuilt 13-Nov in `mail 13 Nov 2026/`).
 - [x] Proposal and requirements de-branded and issued as external v2.1 / v1.0 (13-Nov).
