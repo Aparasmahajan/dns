@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>SBI DNS Portal – LLD 1.1, F5 API reference and portal user guide</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #222; background: #fff; max-width: 900px; margin: 16px auto; padding: 0 16px; line-height: 1.4; }
+  ul, ol { margin: 4px 0 8px; }
+  .subj { background: #f3f3f3; padding: 6px 8px; border: 1px solid #ddd; margin-bottom: 12px; }
+</style></head>
+<body>
+
+<div class="subj"><b>Subject:</b> SBI DNS Portal – updated LLD, F5 API document and user guide</div>
+
+<p>Hi Team,</p>
+
+<p>As discussed in Monday's meeting, I'm sharing three documents with this mail.</p>
+
+<p><b>1. LLD v1.1</b> (SBI-DNS_FMS_LLD_1.1.pdf)<br>
+I've updated the LLD based on the meeting points. Sign-in is now through the Bank's LDAP plus MFA for all users, so we won't keep any passwords in the portal DB. For DC/DR, the portal runs at both sites with the same build and only one site is live at a time. Traffic can be moved from DC to DR (and back) manually, so we're not fully dependent on the GSLB, and the LB is optional.</p>
+
+<p><b>2. F5 API document</b> (SBI-DNS_FMS_F5-API-Reference_1.0)<br>
+This lists all the F5 APIs the portal calls, in what order, with sample requests and the access the F5 service account will need. It's based on the F5 API links shared in your earlier mail (attached for reference).</p>
+
+<p>We'd need you to check this one with F5 and confirm a few things:</p>
+<ul>
+  <li>the way we create A / AAAA / CNAME records on F5 (one Wide IP and pool per record, section 7, items 1–7), so the records we create show up and work the way the Bank's DNS team expects</li>
+  <li>that the ZoneRunner zones exist at all three sites and accept updates from the device itself (items 8–11), since PTR, MX, TXT, NS and SRV records can't be added without them</li>
+  <li>the role and partition access for the portal's F5 service account (section 6), so the Bank can create the account with only the rights the portal needs</li>
+  <li>whether SBI IS will approve the util/bash access. ZoneRunner records need it, and it needs an admin account with shell access, so it has to be cleared before UAT. If it isn't approved, we can go live with A / AAAA / CNAME only</li>
+</ul>
+<p>None of these calls have been tested on a BIG-IP yet. Before UAT, we'd like to test them on a lab BIG-IP, so could you please arrange lab access from F5? Once that works, we can validate against the Bank's setup and version (21.1.0.4) at DC, DR and AZ.</p>
+
+<p><b>3. Portal user guide</b> (SBI-DNS_FMS_Portal-User-Guide_1.0)<br>
+This is the guide for the Bank's end users. It covers sign-in, requesting access, working with records, approvals, scheduling, rollback, admin tasks and troubleshooting. It doesn't have screenshots yet. We'll add them once development is final so they match the actual screens.</p>
+
+<p>Also, we're still waiting on two things from the Bank to finish the sign-in part:</p>
+<ul>
+  <li>LDAP details (URL, base DN, filter, service account, a few test users), and confirmation that the LDAP user ID is the employee ID</li>
+  <li>which MFA product/method they plan to use</li>
+</ul>
+
+<p>Let me know if you have any questions, or if a quick call to go through these would help.</p>
+
+<p>Thanks,<br>Paras</p>
+
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS Portal review reply</title>
+<style>
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #222; background: #fff; max-width: 900px; margin: 16px auto; padding: 0 16px; line-height: 1.4; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 10pt; }
+  th, td { border: 1px solid #999; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #D9E2F3; }
+  td.n { white-space: nowrap; }
+  ul { margin: 4px 0 8px; }
+</style>
+</head>
+<body>
+
+<p>Hi,</p>
+
+<p>Thanks for the detailed review, it really helped. I've gone through all 14 points and updated things accordingly. Attached are:</p>
+<ul>
+  <li><b>Decision / Open Point Register (Excel)</b>: one place for all the B, F and D items from the requirements, the decisions from our 03–09 Nov meetings, the 19-Nov meeting input, your review points and the open LLD items. 76 items in total.</li>
+  <li><b>LLD v1.1 (Word)</b>: each section now shows its status and the register IDs it depends on, plus the new sections you asked for.</li>
+</ul>
+
+<p>One thing I want to flag: everything we decided between 03 and 09 Nov (sign-in order, MFA, permission model, direct Checker/Admin changes, scheduling rule, Auditor role, 2 nodes per site, credentials in the env file, etc.) was agreed verbally with SBI in the meetings. We don't have any of it in writing. So I've kept all of these (DR-001 to DR-020) as working assumptions for now, not as confirmed, until we get something in writing through Starlight.</p>
+
+<p>Here's a quick summary of what I did for each point:</p>
+
+<table>
+  <tr><th>#</th><th>Your point</th><th>What I did</th><th>Where to look</th></tr>
+  <tr><td class="n">1</td><td>Consolidated register</td><td>Created it with all the fields you mentioned: what's needed, current assumption, owner, target date, impacted sections, written evidence and impact if things change. Nothing gets deleted, and there's a review log sheet to track each review.</td><td>Register</td></tr>
+  <tr><td class="n">2</td><td>Closure only through Starlight</td><td>Added your three accepted forms of evidence as the closure rule. Baseline sign-off is DR-051 and the CR process is DR-052.</td><td>Register (README); LLD 1.6</td></tr>
+  <tr><td class="n">3</td><td>Same baseline and status tags</td><td>The LLD now refers to the same requirement IDs, Proposal v2.1 and HLD v1.0, and every item is tagged with one of the five statuses. As of today nothing is marked Confirmed / Frozen.</td><td>LLD 1.6 and throughout</td></tr>
+  <tr><td class="n">4</td><td>F5 items and keeping F5 behind the interface</td><td>All nine F5 points are in the register (DR-035 to DR-045). The LLD makes it clear that no BIG-IP / BIG-IQ specifics go into the workflow, database or UI. BIG-IP direct and BIG-IQ are just two adapters we switch by config.</td><td>LLD 12.1–12.3</td></tr>
+  <tr><td class="n">5</td><td>Meeting inputs</td><td>The 19-Nov sync-group input is logged as DR-050. It's not coded. By default we apply changes on each site separately, and we'll only switch to the sync-group approach once it's confirmed in writing.</td><td>LLD 12.2</td></tr>
+  <tr><td class="n">6</td><td>Inventory sync</td><td>Added a full section: initial import, partition discovery, scheduled and incremental sync, on-demand refresh, catching changes made directly on F5, conflict handling, checking before retry and re-sync after failover. F5 stays the source of truth for live DNS; the portal owns workflow and history.</td><td>LLD 13 (DR-054)</td></tr>
+  <tr><td class="n">7</td><td>DC success / DR failure cases</td><td>Designed a proper per-site execution table instead of just JSON, with PARTIAL and UNKNOWN states, safe retry, reconcile, rollback of the sites that succeeded, manual resolution, and cleanup after failover. Which recovery rule applies by default still needs F5's input (DR-040).</td><td>LLD 12.4 (DR-055)</td></tr>
+  <tr><td class="n">8</td><td>HA/DR detail</td><td>Took the HLD flow and turned it into an actual design: controller states, heartbeat and failure thresholds (configurable), fencing interface, DB promotion and rejoin, when the scheduler runs, reconciliation, failback, manual recovery, and /live vs /ready.</td><td>LLD 14 (DR-056)</td></tr>
+  <tr><td class="n">9</td><td>Extensible record model</td><td>Each record type gets its own handler for validation and F5 mapping, so adding CNAME, MX, TXT and so on later won't need a redesign. The CNAME loop check will live in the CNAME handler; until CNAME is in scope it's tracked as a scope decision (DR-059).</td><td>LLD 7.6 (DR-058)</td></tr>
+  <tr><td class="n">10</td><td>One state-transition matrix</td><td>Added one table covering role, current state, action and resulting state, taken from the actual code. SCH-03, SCH-06, SCH-08 and ITSM gating are clearly marked as open, and the code doesn't gate on ITSM.</td><td>LLD 9.7 (DR-060)</td></tr>
+  <tr><td class="n">11</td><td>UAT early; simulator scope</td><td>The LLD now says clearly that the simulator is only for development and that F5 behaviour has to be validated on a real BIG-IP. The sandbox request is logged as DR-061.</td><td>LLD 12.6, 19</td></tr>
+  <tr><td class="n">12</td><td>UAT dependencies and on-site</td><td>All UAT prerequisites are in the register (DR-031 to DR-033, DR-063). The point about remote delivery, with on-site only at cost-to-cost actuals, is DR-064.</td><td>Register; LLD 19</td></tr>
+  <tr><td class="n">13</td><td>SBOM, deployment and PostgreSQL HA</td><td>Added the production deployment design: service users, paths, config and secrets, certificates, DB migration, logging, start-up order, upgrade / rollback and patching. For PostgreSQL I've replaced "Patroni or equivalent" with a concrete proposal: Patroni with a 3-member etcd, sync replication locally and async to DR, VIP / HAProxy endpoint, watchdog, pg_rewind for rejoin, and pgBackRest for backup and point-in-time restore. The editions decision is still open (DR-030).</td><td>LLD 14.6, 15 (DR-057, DR-065)</td></tr>
+  <tr><td class="n">14</td><td>Nothing verbal counts as closed</td><td>All verbal decisions are kept as working assumptions (DR-001 to DR-020). Nothing is closed without written evidence.</td><td>Register</td></tr>
+</table>
+
+<p>Let me know if anything needs changing or if you'd like me to walk you through any part of it.</p>
+
+<p>Regards,<br>Paras Mahajan</p>
+
+</body>
+</html>

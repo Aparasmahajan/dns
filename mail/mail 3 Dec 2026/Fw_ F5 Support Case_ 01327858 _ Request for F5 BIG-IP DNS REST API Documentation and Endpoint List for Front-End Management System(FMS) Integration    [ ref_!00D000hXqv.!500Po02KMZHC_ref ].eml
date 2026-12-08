@@ -1,0 +1,668 @@
+From: "Paras  Mahajan" <paras.mahajan@azalio.io>
+To: Narinder Verma <narinder.verma@azalio.io>
+Subject: Fw: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API
+ Documentation and Endpoint List for Front-End Management System(FMS)
+ Integration    [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+Thread-Topic: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API
+ Documentation and Endpoint List for Front-End Management System(FMS)
+ Integration    [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+Thread-Index: AQHdbEBrRxEQHXMYHEq8piL6fYI5T7cdyYPggAArO4CAAALXXIAADbXe
+Date: Wed, 4 Nov 2026 15:12:30 +0000
+Message-ID:
+	<PNYPR01MB10994825C69EBB12FEF3005DDFD682@PNYPR01MB10994.INDPRD01.PROD.OUTLOOK.COM>
+References:
+	<2ggrL000000000000000000000000000000000000000000000TNYXYE00C9zMmGczS_ifL5pkfWc3Sg@sfdc.net>
+ <ED41ECAC-4972-534A-B27C-11E1F29CA3CA@hxcore.ol>
+ <MAUP287MB47379A4B03B6E5411B1FBBA2C8682@MAUP287MB4737.INDP287.PROD.OUTLOOK.COM>
+ <83nV8000000000000000000000000000000000000000000000TNZE5W00SJ7GfJ_5QbmbC_05zR3VLA@sfdc.net>
+ <MAUP287MB47375B46C0CA6C24E3FA139CC8682@MAUP287MB4737.INDP287.PROD.OUTLOOK.COM>
+In-Reply-To:
+	<MAUP287MB47375B46C0CA6C24E3FA139CC8682@MAUP287MB4737.INDP287.PROD.OUTLOOK.COM>
+Accept-Language: en-IN, en-US
+Content-Language: en-IN
+X-MS-Has-Attach: yes
+X-MS-Exchange-Organization-SCL: -1
+X-MS-TNEF-Correlator:
+X-MS-Exchange-Organization-RecordReviewCfmType: 0
+x-ms-reactions: allow
+Content-Type: multipart/related;
+	boundary="_004_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_";
+	type="multipart/alternative"
+MIME-Version: 1.0
+
+--_004_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_
+Content-Type: multipart/alternative;
+	boundary="_000_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_"
+
+--_000_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+
+
+Get Outlook for Android<https://aka.ms/AAb9ysg>
+________________________________
+From: Abhash Kumar Padhy <abhashp@starlightdata.in>
+Sent: Wednesday, 04 November 2026 19:53:47
+To: Paras Mahajan <paras.mahajan@azalio.io>
+Subject: Fw: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API=
+ Documentation and Endpoint List for Front-End Management System(FMS) Integ=
+ration [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+
+FYI
+
+Get Outlook for iOS<https://aka.ms/o0ukef>
+________________________________
+From: F5Service <f5service@f5.com>
+Sent: Wednesday, November 4, 2026 7:43 PM
+To: Abhash Kumar Padhy <abhashp@starlightdata.in>; parvezh <parvezh@starlig=
+htdata.co.in>
+Cc: parvezh <parvezh@starlightdata.co.in>
+Subject: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API Doc=
+umentation and Endpoint List for Front-End Management System(FMS) Integrati=
+on [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+
+Dear Customer,
+
+My name is Piotr, and I'm an engineer from F5 EMEA Support Center who has t=
+aken ownership of this case.
+Thank you for providing your BIG-IP version, 21.1.0.4, and chassis F5OS ver=
+sion, 2.0.0.
+
+For your Front-End Management System (FMS) integration evaluation, please r=
+efer to these published F5 resources:
+iControlREST Home<https://clouddocs.f5.com/api/icontrol-rest/>
+APIRef_tm_gtm<https://clouddocs.f5.com/api/icontrol-rest/APIRef_tm_gtm.html=
+>
+iControl REST API components by product<https://my.f5.com/manage/s/article/=
+K16153652>
+Displaying the iControl REST table of contents<https://my.f5.com/manage/s/a=
+rticle/K45508216>
+iControl REST API for ZoneRunner (BIND) is not supported.<https://my.f5.com=
+/manage/s/article/K14724629>
+BIG-IP DNS (GTM) and GSLB<https://clouddocs.f5.com/products/extensions/f5-a=
+ppsvcs-extension/latest/declarations/gslb.html>
+F5 BIG-IQ API<https://clouddocs.f5.com/products/big-iq/mgmt-api/v0.0/>
+Accessing F5 Velos System Interface State via F5OS-C API<https://my.f5.com/=
+manage/s/article/K000152849>
+Determine the right parameters from Management CLI when constructing REST A=
+PI calls<https://my.f5.com/manage/s/article/K000092968>
+F5OS-C/VELOS - API<https://clouddocs.f5.com/api/velos-api/velos-api-index.h=
+tml>
+
+
+Please note: the design, development, and end-to-end validation of your cus=
+tom React/FastAPI FMS integration fall outside the scope of F5 Support Serv=
+ices. This includes preparing a tailored implementation specification cover=
+ing all requested endpoints, application workflows, security design, synchr=
+onization strategy, and UAT planning.
+
+For detailed solution-design and implementation assistance, please engage F=
+5 Professional Services through your F5 account team or the Professional Se=
+rvices contact page.
+Request Professional Services | F5<https://www.f5.com/go/contact/request-f5=
+-professional-services>
+
+
+Kind regards,
+Piotr Florek | Sr Technical Support Engineer
+F5 f5.com
+
+Please note, my office hours are Monday-Friday 8AM-5PM CEST.
+If you require assistance outside these hours, please call F5 Support and a=
+sk to speak with the next available engineer.
+F5 appreciates your feedback. Please take the time to fill out the survey r=
+equest sent when your case closes. Thank you in advance!
+
+
+--------------- Original Message ---------------
+From: Abhash Kumar Padhy [abhashp@starlightdata.in]
+Sent: 04.11.2026 12:49
+To: f5service@f5.com
+Cc: parvezh@starlightdata.co.in
+Subject: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API Doc=
+umentation and Endpoint List for Front-End Management System(FMS) Integrati=
+on [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+
+CAUTION: This email has been sent from an external source. Do not click lin=
+ks, open attachments, or provide sensitive business information unless you =
+can verify the sender=92s legitimacy.
+
+Dear Team,
+
+Please need response earliest with API documents.
+
+Thanks and Regards
+Abhash Padhy
+Associate Engineer
+
+abhashp@starlightdata.in<mailto:abhashp@starlightdata.in>
+
+
+
+Starlight Data Solutions Pvt. Ltd
+
+Office- Unit No 316, 3rd Floor, Lodha Supremus,
+
+Andheri East, Mumbai, Maharashtra - 400093
+
+? www.starlightdata.in<http://www.starlightdata.in/>
+
+
+
+[cid:97de3570-f4c8-4083-bf7d-20e26c74be5c@Image_0_]
+
+
+
+________________________________
+From: parvez <parvezh@starlightdata.co.in>
+Sent: 04 November 2026 15:09
+To: F5Service <f5service@f5.com>
+Cc: Abhash Kumar Padhy <abhashp@starlightdata.in>
+Subject: Re: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API=
+ Documentation and Endpoint List for Front-End Management System(FMS) Integ=
+ration [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+
+Hi Team,
+
+We are using the 21.1.0.4 version in bigip.
+
+Regards,
+Parvez Hunkuntee
+________________________________
+From: F5Service <f5service@f5.com>
+Sent: Wednesday, November 4, 2026 1:53:07 pm
+To: parvezh@starlightdata.co.in <parvezh@starlightdata.co.in>
+Subject: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST API Doc=
+umentation and Endpoint List for Front-End Management System(FMS) Integrati=
+on    [ ref:!00D000hXqv.!500Po02KMZHC:ref ]
+
+Hi Team,
+
+My name is Wanrawee, based in Singapore. I=92ll be assisting you during sta=
+ndard business hours.
+? Working Hours?Tue=96Sat | 08:00 AM =96 05:00 PM SGT (GMT+8)
+
+
+Thank you for reaching out regarding case 01327858 for the BIG-IP DNS REST =
+API integration. Below are our answers to the items we can cover now, along=
+ with the open points.
+
+Product confirmation needed first The case lists BIG-IP DNS 21.1.0 on a VEL=
+OS blade (F5-VEL-LTM-CX410-AC).
+Please confirm whether the tenant runs classic BIG-IP DNS or BIG-IP Next, a=
+nd share the F5OS version on the chassis.
+
+
+Warmest regards,
+
+Wanrawee Intachanwong | Sr Technical Support Engineer
+F5 Networks | www.f5.com
+? USA/Canada: 1-888-882-7535 | ? Intl: +800 11-275435 / +1-206-272-6888?? T=
+ue=96Sat | 8:00 AM =96 5:00 PM SGT
+
+[https://f5.my.salesforce.com/servlet/servlet.ImageServer?oid=3D00D00000000=
+hXqv&esid=3D018Po00001fPTxx&from=3Dint]
+
+ref:!00D000hXqv.!500Po02KMZHC:ref
+This message was sent from outside of Starlight Data Solutions Domain. Plea=
+se do not click links or open attachments unless you recognise the source o=
+f this email and know the content is safe.[https://f5.my.salesforce.com/ser=
+vlet/servlet.ImageServer?oid=3D00D00000000hXqv&esid=3D018Po00001fSorN&from=
+=3Dext]
+
+This message was sent from outside of Starlight Data Solutions Domain. Plea=
+se do not click links or open attachments unless you recognise the source o=
+f this email and know the content is safe.
+
+--_000_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+</head>
+<body>
+<div dir=3D"auto" style=3D"font-family: Aptos, Aptos_MSFontService, -apple-=
+system, Roboto, Arial, Helvetica, sans-serif; font-size: 12pt; color: rgb(3=
+3, 33, 33);">
+<br>
+</div>
+<div id=3D"ms-outlook-mobile-body-separator-line" data-applydefaultfontstyl=
+es=3D"true" style=3D"font-family: Aptos, Aptos_MSFontService, -apple-system=
+, Roboto, Arial, Helvetica, sans-serif; font-size: 12pt;" dir=3D"auto">
+<div dir=3D"auto" style=3D"font-family: Aptos, Aptos_MSFontService, -apple-=
+system, Roboto, Arial, Helvetica, sans-serif; font-size: 12pt;">
+<br>
+</div>
+</div>
+<div style=3D"font-family: Aptos, Aptos_MSFontService, -apple-system, Robot=
+o, Arial, Helvetica, sans-serif; font-size: 12pt; color: rgb(33, 33, 33);" =
+id=3D"ms-outlook-mobile-signature" dir=3D"auto">
+<span style=3D"font-family: Aptos, Aptos_MSFontService, -apple-system, Robo=
+to, Arial, Helvetica, sans-serif; font-size: 12pt; color: rgb(33, 33, 33);"=
+>Get
+</span><span style=3D"font-family: Aptos, Aptos_MSFontService, -apple-syste=
+m, Roboto, Arial, Helvetica, sans-serif; font-size: 12pt;"><a href=3D"https=
+://aka.ms/AAb9ysg">Outlook for Android</a></span></div>
+<hr style=3D"display:inline-block;width:98%" tabindex=3D"-1">
+<div id=3D"divRplyFwdMsg" dir=3D"ltr"><font face=3D"Calibri, sans-serif" st=
+yle=3D"font-size:11pt" color=3D"#000000"><b>From:</b> Abhash Kumar Padhy &l=
+t;abhashp@starlightdata.in&gt;<br>
+<b>Sent:</b> Wednesday, 04 November 2026 19:53:47<br>
+<b>To:</b> Paras Mahajan &lt;paras.mahajan@azalio.io&gt;<br>
+<b>Subject:</b> Fw: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS R=
+EST API Documentation and Endpoint List for Front-End Management System(FMS=
+) Integration [ ref:!00D000hXqv.!500Po02KMZHC:ref ]</font>
+<div>&nbsp;</div>
+</div>
+<div>
+<div dir=3D"ltr" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-syst=
+em,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">
+FYI</div>
+<div id=3D"x_ms-outlook-mobile-body-separator-line" data-applydefaultfontst=
+yles=3D"true" dir=3D"ltr" style=3D"font-family:Aptos,Aptos_MSFontService,-a=
+pple-system,Roboto,Arial,Helvetica,sans-serif; font-size:12pt">
+<div dir=3D"ltr" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-syst=
+em,Roboto,Arial,Helvetica,sans-serif; font-size:12pt">
+<br>
+</div>
+</div>
+<div id=3D"x_ms-outlook-mobile-signature" style=3D"font-family:Aptos,Aptos_=
+MSFontService,-apple-system,Roboto,Arial,Helvetica,sans-serif; font-size:12=
+pt; color:rgb(0,0,0)">
+<span style=3D"font-family:Aptos,Aptos_MSFontService,-apple-system,Roboto,A=
+rial,Helvetica,sans-serif; font-size:12pt; color:rgb(0,0,0)">Get
+</span><span style=3D"font-family:Aptos,Aptos_MSFontService,-apple-system,R=
+oboto,Arial,Helvetica,sans-serif; font-size:12pt"><a href=3D"https://aka.ms=
+/o0ukef">Outlook for iOS</a></span></div>
+<div id=3D"x_mail-editor-reference-message-container" class=3D"x_ms-outlook=
+-mobile-reference-message">
+<div id=3D"x_mail-editor-reference-message-container">
+<hr style=3D"display:inline-block; width:98%">
+<div id=3D"x_divRplyFwdMsg" dir=3D"ltr"><span style=3D"font-family:Calibri,=
+sans-serif"><b>From:</b> F5Service &lt;f5service@f5.com&gt;<br>
+<b>Sent:</b> Wednesday, November 4, 2026 7:43 PM<br>
+<b>To:</b> Abhash Kumar Padhy &lt;abhashp@starlightdata.in&gt;; parvezh &lt=
+;parvezh@starlightdata.co.in&gt;<br>
+<b>Cc:</b> parvezh &lt;parvezh@starlightdata.co.in&gt;<br>
+<b>Subject:</b> F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST =
+API Documentation and Endpoint List for Front-End Management System(FMS) In=
+tegration [ ref:!00D000hXqv.!500Po02KMZHC:ref ]</span>
+<div style=3D"font-family:Calibri,sans-serif">&nbsp;</div>
+</div>
+Dear Customer,<br>
+<br>
+My name is Piotr, and I'm an engineer from F5 EMEA Support Center who has t=
+aken ownership of this case.<br>
+Thank you for providing your BIG-IP version, 21.1.0.4, and chassis F5OS ver=
+sion, 2.0.0.<br>
+<br>
+For your Front-End Management System (FMS) integration evaluation, please r=
+efer to these published F5 resources:<br>
+<a href=3D"https://clouddocs.f5.com/api/icontrol-rest/">iControlREST Home</=
+a><br>
+<a href=3D"https://clouddocs.f5.com/api/icontrol-rest/APIRef_tm_gtm.html">A=
+PIRef_tm_gtm</a><br>
+<a href=3D"https://my.f5.com/manage/s/article/K16153652">iControl REST API =
+components by product</a><br>
+<a href=3D"https://my.f5.com/manage/s/article/K45508216">Displaying the iCo=
+ntrol REST table of contents</a><br>
+<a href=3D"https://my.f5.com/manage/s/article/K14724629">iControl REST API =
+for ZoneRunner (BIND) is not supported.</a><br>
+<a href=3D"https://clouddocs.f5.com/products/extensions/f5-appsvcs-extensio=
+n/latest/declarations/gslb.html">BIG-IP DNS (GTM) and GSLB</a><br>
+<a href=3D"https://clouddocs.f5.com/products/big-iq/mgmt-api/v0.0/">F5 BIG-=
+IQ API</a><br>
+<a href=3D"https://my.f5.com/manage/s/article/K000152849">Accessing F5 Velo=
+s System Interface State via F5OS-C API</a><br>
+<a href=3D"https://my.f5.com/manage/s/article/K000092968">Determine the rig=
+ht parameters from Management CLI when constructing REST API calls</a><br>
+<a href=3D"https://clouddocs.f5.com/api/velos-api/velos-api-index.html">F5O=
+S-C/VELOS - API</a><br>
+&nbsp;<br>
+<br>
+Please note: the design, development, and end-to-end validation of your cus=
+tom React/FastAPI FMS integration fall outside the scope of F5 Support Serv=
+ices. This includes preparing a tailored implementation specification cover=
+ing all requested endpoints, application
+ workflows, security design, synchronization strategy, and UAT planning.<br=
+>
+<br>
+For detailed solution-design and implementation assistance, please engage F=
+5 Professional Services through your F5 account team or the Professional Se=
+rvices contact page.<br>
+<a href=3D"https://www.f5.com/go/contact/request-f5-professional-services">=
+Request Professional Services | F5</a><br>
+<br>
+<br>
+Kind regards,<br>
+Piotr Florek | Sr Technical Support Engineer<br>
+F5 f5.com<br>
+<br>
+Please note, my office hours are Monday-Friday 8AM-5PM CEST.<br>
+If you require assistance outside these hours, please call F5 Support and a=
+sk to speak with the next available engineer.<br>
+F5 appreciates your feedback. Please take the time to fill out the survey r=
+equest sent when your case closes. Thank you in advance!<br>
+<br>
+<br>
+--------------- Original Message ---------------<br>
+<b>From:</b> Abhash Kumar Padhy [abhashp@starlightdata.in]<br>
+<b>Sent:</b> 04.11.2026 12:49<br>
+<b>To:</b> f5service@f5.com<br>
+<b>Cc:</b> parvezh@starlightdata.co.in<br>
+<b>Subject:</b> F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST =
+API Documentation and Endpoint List for Front-End Management System(FMS) In=
+tegration [ ref:!00D000hXqv.!500Po02KMZHC:ref ]<br>
+<br>
+<meta content=3D"text/html; charset=3Dutf-8">
+<div style=3D"text-align:left; line-height:12pt; background-color:rgb(255,2=
+35,156); padding:2pt; width:100%; font-family:Calibri; font-size:10pt">
+<span style=3D"color:rgb(156,101,0)"><b>CAUTION:</b></span><span style=3D"c=
+olor:black"> This email has been sent from an external source. Do not click=
+ links, open attachments, or provide sensitive business information unless =
+you can verify the sender=92s legitimacy.</span></div>
+&nbsp;
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:12pt; color:=
+rgb(0,0,0)">
+Dear Team,</div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:12pt; color:=
+rgb(0,0,0)">
+&nbsp;</div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:12pt; color:=
+rgb(0,0,0)">
+Please need response earliest with API documents.</div>
+<div class=3D"x_elementToProof" id=3D"x_Signature">
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:12pt; color:=
+rgb(0,0,0)">
+&nbsp;</div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:10pt; color:=
+rgb(0,0,0)">
+Thanks and Regards&nbsp;<br>
+Abhash Padhy<br>
+Associate Engineer</div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:10pt; color:=
+rgb(12,100,192)">
+&nbsp;</div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:10pt; color:=
+rgb(12,100,192)">
+<a href=3D"mailto:abhashp@starlightdata.in" target=3D"_blank" id=3D"OWAb92d=
+585e-1356-90f5-3cfc-ec45f93f7a03" class=3D"x_OWAAutoLink" title=3D"abhashp@=
+starlightdata.in">abhashp@starlightdata.in</a></div>
+<p class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; ba=
+ckground-color:rgb(255,255,255); margin:0px">
+&nbsp;</p>
+<div class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; =
+background-color:rgb(255,255,255); margin:0px; font-family:Candara,Optima,s=
+ans-serif,serif,EmojiFont; font-size:11pt; color:black">
+<b>Starlight Data Solutions Pvt. Ltd</b></div>
+<p class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; ba=
+ckground-color:rgb(255,255,255); margin:0px">
+<span style=3D"font-family:Candara,Optima,sans-serif,serif,EmojiFont; font-=
+size:11pt; color:black"><b>Office- Unit No 316, 3</b><sup><b>rd</b></sup><b=
+>&nbsp;Floor, Lodha Supremus,</b></span></p>
+<p class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; ba=
+ckground-color:rgb(255,255,255); margin:0px">
+<span style=3D"font-family:Candara,Optima,sans-serif,serif,EmojiFont; font-=
+size:11pt; color:black"><b>Andheri East</b>,
+<b>Mumbai, Maharashtra - 400093</b></span></p>
+<p class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; ba=
+ckground-color:rgb(255,255,255); margin:0px">
+<span style=3D"font-family:Candara,Optima,sans-serif,serif,EmojiFont; font-=
+size:11pt; color:black"><b>?
+</b></span><span style=3D"font-family:Candara,Optima,sans-serif,serif,Emoji=
+Font; font-size:11pt; color:rgb(70,120,134)"><a href=3D"http://www.starligh=
+tdata.in/" target=3D"_blank" id=3D"OWA36cde864-68a9-37d8-3419-c2353569e085"=
+ class=3D"x_OWAAutoLink" title=3D"http://www.starlightdata.in/" rel=3D"noop=
+ener noreferrer" style=3D"color:rgb(70,120,134); margin:0px"><b>www.starlig=
+htdata.in</b></a></span></p>
+<div class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; =
+background-color:rgb(255,255,255); margin:0px; font-family:Candara,Optima,s=
+ans-serif,serif,EmojiFont; font-size:11pt; color:rgb(70,120,134)">
+&nbsp;</div>
+<div class=3D"x_elementToProof" style=3D"text-align:left; text-indent:0px; =
+background-color:rgb(255,255,255); margin:0px; font-family:Candara,Optima,s=
+ans-serif,serif,EmojiFont; font-size:11pt; color:rgb(70,120,134)">
+&nbsp;</div>
+<div class=3D"x_elementToProof" dir=3D"ltr" style=3D"text-align:left; text-=
+indent:0px; background-color:rgb(255,255,255); margin:0px; font-family:Cand=
+ara,Optima,sans-serif,serif,EmojiFont; font-size:11pt; color:rgb(0,0,0)">
+<img src=3D"cid:97de3570-f4c8-4083-bf7d-20e26c74be5c@Image_0_" style=3D"max=
+-width:631px"></div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:10pt; color:=
+rgb(12,100,192)">
+&nbsp;</div>
+<div class=3D"x_elementToProof" style=3D"font-family:Aptos,Aptos_EmbeddedFo=
+nt,Aptos_MSFontService,Calibri,Helvetica,sans-serif; font-size:12pt; color:=
+rgb(0,0,0)">
+&nbsp;</div>
+</div>
+<div id=3D"x_appendonsend">&nbsp;</div>
+<hr style=3D"display:inline-block; width:98%">
+<div dir=3D"ltr" id=3D"x_divRplyFwdMsg"><span style=3D"font-family:Calibri,=
+sans-serif; font-size:11pt; color:rgb(0,0,0)"><b>From:</b> parvez &lt;parve=
+zh@starlightdata.co.in&gt;<br>
+<b>Sent:</b> 04 November 2026 15:09<br>
+<b>To:</b> F5Service &lt;f5service@f5.com&gt;<br>
+<b>Cc:</b> Abhash Kumar Padhy &lt;abhashp@starlightdata.in&gt;<br>
+<b>Subject:</b> Re: F5 Support Case: 01327858 | Request for F5 BIG-IP DNS R=
+EST API Documentation and Endpoint List for Front-End Management System(FMS=
+) Integration [ ref:!00D000hXqv.!500Po02KMZHC:ref ]</span>
+<div>&nbsp;</div>
+</div>
+<div dir=3D"auto" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-sys=
+tem,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(33,33,33)"=
+>
+Hi Team,</div>
+<div dir=3D"auto" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-sys=
+tem,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(33,33,33)"=
+>
+&nbsp;</div>
+<div dir=3D"auto" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-sys=
+tem,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(33,33,33)"=
+>
+We are using the 21.1.0.4 version in bigip.</div>
+<div dir=3D"auto" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-sys=
+tem,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(33,33,33)"=
+>
+&nbsp;</div>
+<div dir=3D"auto" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-sys=
+tem,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(33,33,33)"=
+>
+Regards,</div>
+<div dir=3D"auto" style=3D"font-family:Aptos,Aptos_MSFontService,-apple-sys=
+tem,Roboto,Arial,Helvetica,sans-serif; font-size:12pt; color:rgb(33,33,33)"=
+>
+Parvez Hunkuntee</div>
+<div dir=3D"auto" id=3D"x_x_mail-editor-reference-message-container">
+<hr style=3D"display:inline-block; width:98%">
+<div dir=3D"auto" id=3D"x_x_divRplyFwdMsg" style=3D"font-size:11pt"><b>From=
+:</b> F5Service &lt;f5service@f5.com&gt;<br>
+<b>Sent:</b> Wednesday, November 4, 2026 1:53:07 pm<br>
+<b>To:</b> parvezh@starlightdata.co.in &lt;parvezh@starlightdata.co.in&gt;<=
+br>
+<b>Subject:</b> F5 Support Case: 01327858 | Request for F5 BIG-IP DNS REST =
+API Documentation and Endpoint List for Front-End Management System(FMS) In=
+tegration&nbsp;&nbsp;&nbsp; [ ref:!00D000hXqv.!500Po02KMZHC:ref ]</div>
+<br>
+Hi Team,<br>
+<br>
+My name is Wanrawee, based in Singapore. I=92ll be assisting you during sta=
+ndard business hours.<br>
+? Working Hours?Tue=96Sat | 08:00 AM =96 05:00 PM SGT (GMT+8)<br>
+&nbsp;
+<p>Thank you for reaching out regarding case 01327858 for the BIG-IP DNS RE=
+ST API integration. Below are our answers to the items we can cover now, al=
+ong with the open points.</p>
+<p><b>Product confirmation needed first</b> The case lists BIG-IP DNS 21.1.=
+0 on a VELOS blade (F5-VEL-LTM-CX410-AC).<br>
+Please confirm whether the tenant runs classic BIG-IP DNS or BIG-IP Next, a=
+nd share the F5OS version on the chassis.<br>
+<br>
+<br>
+Warmest regards,<br>
+<br>
+Wanrawee Intachanwong | Sr Technical Support Engineer<br>
+F5 Networks | www.f5.com<br>
+? USA/Canada: 1-888-882-7535 | ? Intl: +800 11-275435 / +1-206-272-6888?? T=
+ue=96Sat | 8:00 AM =96 5:00 PM SGT</p>
+<img src=3D"https://f5.my.salesforce.com/servlet/servlet.ImageServer?oid=3D=
+00D00000000hXqv&amp;esid=3D018Po00001fPTxx&amp;from=3Dint"><br>
+<br>
+ref:!00D000hXqv.!500Po02KMZHC:ref</div>
+This message was sent from outside of Starlight Data Solutions Domain. Plea=
+se do not click links or open attachments unless you recognise the source o=
+f this email and know the content is safe.<img src=3D"https://f5.my.salesfo=
+rce.com/servlet/servlet.ImageServer?oid=3D00D00000000hXqv&amp;esid=3D018Po0=
+0001fSorN&amp;from=3Dext"><br>
+<br>
+This message was sent from outside of Starlight Data Solutions Domain. Plea=
+se do not click links or open attachments unless you recognise the source o=
+f this email and know the content is safe.</div>
+</div>
+</div>
+</body>
+</html>
+
+--_000_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_--
+
+--_004_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_
+Content-Type: image/png; name="image.png"
+Content-Description: image.png
+Content-Disposition: inline; filename="image.png"; size=6975;
+	creation-date="Wed, 04 Nov 2026 14:13:16 GMT";
+	modification-date="Wed, 04 Nov 2026 15:12:30 GMT"
+Content-ID: <97de3570-f4c8-4083-bf7d-20e26c74be5c@Image_0_>
+Content-Transfer-Encoding: base64
+
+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
+
+--_004_PNYPR01MB10994825C69EBB12FEF3005DDFD682PNYPR01MB10994IN_--
