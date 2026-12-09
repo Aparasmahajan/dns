@@ -250,6 +250,7 @@ export function recordDto(db: Db, r: RecordRec, pending: CrRec | undefined, sche
     key: r.recordKey,
     domain: r.domain,
     ips: [...r.ips],
+    values: [...(r.values ?? [])],
     ptrName: r.ptrName,
     ttl: r.ttl,
     version: formatVersion(r.revision),

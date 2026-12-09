@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { ChevronLeft, ChevronRight, Globe, Inbox, Loader2, X } from 'lucide-react';
 import { statusLabel } from '../format';
-import type { CrStatus, MappingType, UserStatus } from '../types';
+import type { CrStatus, MappingType, UserStatus, RecordType } from '../types';
 
 export function Brand({ title, subtitle }: { title: string; subtitle: string }) {
   return (
@@ -110,6 +110,14 @@ export function UserStatusBadge({ status, locked }: { status: UserStatus; locked
   if (status === 'PENDING') return <span className="badge badge-amber">Pending access</span>;
   if (status === 'DISABLED') return <span className="badge badge-grey">Disabled</span>;
   return <span className="badge badge-green">Active</span>;
+}
+
+/** Record type with the A / AAAA mapping (1→1, 1→many). */
+export function TypeTag({ type, mapping }: { type: RecordType; mapping: MappingType }) {
+  if (type === 'A' || type === 'AAAA') {
+    return <span className={`tag ${mapping === 'MULTI' ? 'tag-multi' : 'tag-a'}`}>{type} · {mapping === 'MULTI' ? '1→many' : '1→1'}</span>;
+  }
+  return <span className={`tag ${type === 'PTR' ? 'tag-ptr' : 'tag-other'}`}>{type}</span>;
 }
 
 export function MappingTag({ type }: { type: MappingType }) {

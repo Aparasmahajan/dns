@@ -2,7 +2,7 @@ export type AccessLevel = 'NONE' | 'READ' | 'WRITE' | 'CHECKER' | 'ADMIN' | 'AUD
 export type UserStatus = 'PENDING' | 'ACTIVE' | 'DISABLED';
 export type UserSource = 'CONFIG' | 'LOCAL' | 'LDAP';
 export type MappingType = 'SINGLE' | 'MULTI' | 'PTR';
-export type RecordType = 'A' | 'PTR';
+export type RecordType = 'A' | 'AAAA' | 'CNAME' | 'MX' | 'TXT' | 'NS' | 'SRV' | 'PTR';
 export type Operation = 'CREATE' | 'MODIFY' | 'DELETE' | 'ROLLBACK';
 export type CrStatus = 'PENDING_APPROVAL' | 'SCHEDULED' | 'HELD' | 'APPLIED' | 'REJECTED' | 'CANCELLED' | 'FAILED';
 
@@ -46,9 +46,12 @@ export interface Page<T> {
 }
 
 export interface RecordSpec {
+  recordType: RecordType;
   mappingType: MappingType;
   domain: string;
   ips: string[];
+  /** CNAME, MX, TXT, NS, SRV values in presentation form, e.g. "10 mail.bank.example". */
+  values: string[];
   ttl: number;
 }
 
@@ -74,6 +77,7 @@ export interface DnsRecord {
   key: string;
   domain: string;
   ips: string[];
+  values: string[];
   ptrName: string | null;
   ttl: number;
   version: string;
@@ -95,6 +99,7 @@ export interface Snapshot {
   mappingType?: MappingType;
   domain?: string;
   ips?: string[];
+  values?: string[];
   ttl?: number;
   ptrName?: string | null;
   group?: string;

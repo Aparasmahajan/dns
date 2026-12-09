@@ -134,8 +134,48 @@ function requirePending(c: CrRec) {
 
 function ensureNoActiveRecord(db: Db, spec: DnsSpec) {
   if (activeExists(db, spec.recordType, spec.key)) {
-    throw conflict(`${spec.recordType === 'A' ? `A record for ${spec.key}` : `A PTR record for ${spec.key}`} already exists. Modify the existing record instead.`);
+    throw conflict(`A${spec.recordType === 'A' ? 'n' : ''} ${spec.recordType} record for ${spec.key} already exists. Modify the existing record instead.`);
   }
+}
+
+const MAX_CNAME_CHAIN = 16;
+
+/**
+ * Name rules that need the inventory (RFP J1.6), as checkNameRules in the real portal:
+ *   - a CNAME cannot be at a zone apex (DNS zones setting; RFC 1912, F5 K00527862);
+ *   - a CNAME cannot share its name with any other record, and no record can be added at a CNAME's name
+ *     (F5 K88044435: ZoneRunner fails silently otherwise, so this must be checked before submission);
+ *   - a CNAME must not create a loop (a -> b -> a) or a chain longer than 16.
+ * Only active records are checked; selfId is the record being modified.
+ */
+function checkNameRules(db: Db, spec: DnsSpec, selfId: number | null) {
+  if (spec.recordType === 'PTR') return;
+  const zones = new Set((db.settings.dnsZones ?? []).map((z) => z.trim().toLowerCase().replace(/\.+$/, '')).filter(Boolean));
+  if (spec.recordType === 'CNAME' && zones.has(spec.domain)) {
+    throw badRequest(`${spec.domain} is the apex of a DNS zone. A CNAME cannot be created at a zone apex; use an A or AAAA record instead.`);
+  }
+  const others = db.records.filter((r) => r.status === 'ACTIVE' && r.domain === spec.domain && r.recordType !== 'PTR' && r.id !== selfId);
+  if (spec.recordType === 'CNAME' && others.length) {
+    const types = [...new Set(others.map((r) => r.recordType))].sort().join(', ');
+    throw conflict(`${spec.domain} already has ${types} record(s). A CNAME cannot share its name with other records.`);
+  }
+  if (spec.recordType !== 'CNAME' && others.some((r) => r.recordType === 'CNAME')) {
+    throw conflict(`${spec.domain} is a CNAME (alias). No other record can be added at that name; change the CNAME or use its target instead.`);
+  }
+  if (spec.recordType !== 'CNAME') return;
+  const chain = [spec.domain];
+  let next = spec.values[0];
+  for (let i = 0; i < MAX_CNAME_CHAIN; i++) {
+    if (chain.includes(next)) {
+      chain.push(next);
+      throw conflict(`This CNAME would create a loop: ${chain.join(' → ')}.`);
+    }
+    chain.push(next);
+    const hop = db.records.find((r) => r.recordType === 'CNAME' && r.recordKey === next && r.status === 'ACTIVE' && r.id !== selfId);
+    if (!hop || !hop.values?.length) return;
+    next = hop.values[0];
+  }
+  throw conflict(`This CNAME would create a chain longer than ${MAX_CNAME_CHAIN} names: ${chain.join(' → ')}.`);
 }
 
 function ensureNoPendingRequest(db: Db, type: string, key: string, excludeId: number | null) {
@@ -145,15 +185,11 @@ function ensureNoPendingRequest(db: Db, type: string, key: string, excludeId: nu
 
 function ensureSameKey(record: RecordRec, spec: DnsSpec) {
   if (spec.recordType !== record.recordType) {
-    throw badRequest(
-      record.recordType === 'PTR'
-        ? 'A PTR record cannot be turned into a domain → IP mapping. Delete it and create a new record.'
-        : 'A domain → IP record cannot be turned into a PTR record. Delete it and create a new record.',
-    );
+    throw badRequest(`The record type of an existing record cannot be changed (${record.recordType} → ${spec.recordType}). Delete it and create a new record.`);
   }
   if (spec.key !== record.recordKey) {
     throw badRequest(
-      record.recordType === 'A'
+      record.recordType !== 'PTR'
         ? 'The domain name of an existing record cannot be changed. Delete it and create a new record.'
         : 'The IP address of an existing PTR record cannot be changed. Delete it and create a new record.',
     );
@@ -242,6 +278,7 @@ export function listRecords(ctx: Ctx) {
   }
   const status = q.get('status') === 'DELETED' ? 'DELETED' : 'ACTIVE';
   const type = q.get('type');
+  const recordType = q.get('recordType');
   const term = (q.get('q') ?? '').trim().toLowerCase();
   const items = db.records
     .filter(
@@ -250,6 +287,7 @@ export function listRecords(ctx: Ctx) {
         canSeeGroup(me, r.groupId) &&
         (groupId === null || r.groupId === groupId) &&
         (!type || r.mappingType === type) &&
+        (!recordType || r.recordType === recordType) &&
         (!term || r.searchText.includes(term)),
     )
     .sort((a, b) => a.recordType.localeCompare(b.recordType) || a.recordKey.localeCompare(b.recordKey));
@@ -338,6 +376,7 @@ export function submit(ctx: Ctx) {
     requireWriteAccess(ctx, me, group.id);
     const spec = validateSpec(b.spec as RecordSpecInput);
     ensureNoActiveRecord(db, spec);
+    checkNameRules(db, spec, null);
     c.groupId = group.id;
     c.recordType = spec.recordType;
     c.recordKey = spec.key;
@@ -347,6 +386,7 @@ export function submit(ctx: Ctx) {
     requireWriteAccess(ctx, me, r.groupId);
     const spec = validateSpec(b.spec as RecordSpecInput);
     ensureSameKey(r, spec);
+    checkNameRules(db, spec, r.id);
     if (sameAs(spec, r)) throw badRequest('Nothing has changed. Edit the addresses, target or TTL first.');
     bindRecord(db, c, r);
     c.proposed = specToMap(spec);
@@ -398,6 +438,7 @@ export function update(ctx: Ctx, id: number) {
   if (c.operation === 'CREATE') {
     const spec = validateSpec(b.spec as RecordSpecInput);
     ensureNoActiveRecord(db, spec);
+    checkNameRules(db, spec, null);
     c.recordType = spec.recordType;
     c.recordKey = spec.key;
     c.proposed = specToMap(spec);
@@ -406,6 +447,7 @@ export function update(ctx: Ctx, id: number) {
     const record = recordById(db, c.recordId)!;
     const spec = validateSpec(b.spec as RecordSpecInput);
     ensureSameKey(record, spec);
+    checkNameRules(db, spec, record.id);
     if (sameAs(spec, record)) throw badRequest('Nothing has changed compared with the current record.');
     c.proposed = specToMap(spec);
   } else {
@@ -531,7 +573,7 @@ function loadTarget(db: Db, r: RecordRec, toVersion: unknown) {
 
 function targetSpec(target: { snapshot: Record<string, unknown> }): DnsSpec {
   const saved = specFromMap(target.snapshot);
-  return validateSpec({ mappingType: saved.mappingType, domain: saved.domain, ips: saved.ips, ttl: saved.ttl });
+  return validateSpec({ recordType: saved.recordType, mappingType: saved.mappingType, domain: saved.domain, ips: saved.ips, values: saved.values, ttl: saved.ttl });
 }
 
 function rollbackBlocker(db: Db, r: RecordRec, spec: DnsSpec, targetRevision: number): string | null {
@@ -690,6 +732,7 @@ function applySpec(r: RecordRec, spec: DnsSpec) {
   r.recordKey = spec.key;
   r.domain = spec.domain;
   r.ips = [...spec.ips];
+  r.values = [...spec.values];
   r.ptrName = spec.ptrName;
   r.ttl = spec.ttl;
   r.searchText = searchTextOf(r);
@@ -725,6 +768,7 @@ function execute(db: Db, c: CrRec, actor: string, confirmed: boolean) {
       recordKey: '',
       domain: '',
       ips: [],
+      values: [],
       ptrName: null,
       ttl: 0,
       revision: FIRST_REVISION,

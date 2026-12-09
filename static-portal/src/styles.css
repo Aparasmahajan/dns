@@ -134,6 +134,7 @@ p { margin: 0; }
 .tag-a { background: #e3eefb; color: #1b4d7a; }
 .tag-multi { background: #ece8fb; color: #4b3a99; }
 .tag-ptr { background: #e4f4f1; color: #116155; }
+.tag-other { background: #fdf0e1; color: #8a4b0f; }
 .count-pill {
   min-width: 21px; height: 21px; padding: 0 6px; border-radius: 999px;
   background: #fbe3b5; color: #8a5300; font-size: 11.5px; font-weight: 700;

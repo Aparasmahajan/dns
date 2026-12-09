@@ -2,11 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, Clock, GitCompare, Pencil, RotateCcw, Trash2, X } from 'lucide-react';
 import { api, errorMessage } from '../api';
-import { changeLabel, fmtDateTime, mappingLabel, operationLabel, timeUntil } from '../format';
+import { changeLabel, fmtDateTime, mappingLabel, operationLabel, pointsTo, timeUntil, usesValues } from '../format';
 import type { ChangeRequest, DnsRecord, RecordDetail, RecordVersion } from '../types';
 import CompareTable from './CompareTable';
 import RollbackDialog from './RollbackDialog';
-import { Drawer, Loading, MappingTag } from './ui';
+import { Drawer, Loading, TypeTag } from './ui';
 
 /** Versions are major.minor with a single minor digit, so they sort as numbers. */
 const order = (v: string) => Number(v);
@@ -71,7 +71,7 @@ export default function RecordDrawer({
         subtitle={
           r ? (
             <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-              <MappingTag type={r.mappingType} /> v{r.version} · {r.group.name}
+              <TypeTag type={r.recordType} mapping={r.mappingType} /> v{r.version} · {r.group.name}
               {deleted && <span className="badge badge-red">Deleted</span>}
             </span>
           ) : undefined
@@ -128,9 +128,27 @@ export default function RecordDrawer({
 
             <div className="section-title">{deleted ? 'Last configuration' : 'Configuration'}</div>
             <dl className="kv">
-              <dt>Mapping</dt>
-              <dd>{mappingLabel[r.mappingType]}</dd>
-              {r.recordType === 'PTR' ? (
+              <dt>Record type</dt>
+              <dd>
+                {r.recordType}
+                {(r.recordType === 'A' || r.recordType === 'AAAA') && ` · ${mappingLabel[r.mappingType]}`}
+              </dd>
+              {usesValues(r.recordType) ? (
+                <>
+                  <dt>Name</dt>
+                  <dd className="mono">{r.domain}</dd>
+                  <dt>{r.recordType === 'CNAME' ? 'Target' : r.values.length > 1 ? 'Values' : 'Value'}</dt>
+                  <dd>
+                    <div className="ip-list">
+                      {r.values.map((v) => (
+                        <span key={v} className="ip-chip" style={{ whiteSpace: 'normal', wordBreak: 'break-all' }}>
+                          {v}
+                        </span>
+                      ))}
+                    </div>
+                  </dd>
+                </>
+              ) : r.recordType === 'PTR' ? (
                 <>
                   <dt>IP address</dt>
                   <dd className="mono">{r.key}</dd>
@@ -237,7 +255,7 @@ export default function RecordDrawer({
                         {versionNote(v) && <div className="small muted">{versionNote(v)}</div>}
                       </td>
                       <td className="small">
-                        <div className="mono">{r.recordType === 'PTR' ? `→ ${v.snapshot.domain}` : (v.snapshot.ips ?? []).join(', ')}</div>
+                        <div className="mono">{r.recordType === 'PTR' ? `→ ${v.snapshot.domain}` : pointsTo({ ...v.snapshot, recordType: r.recordType }).join(', ')}</div>
                         <div className="muted">TTL {v.snapshot.ttl} s</div>
                       </td>
                       <td className="small">

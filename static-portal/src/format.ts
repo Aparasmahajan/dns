@@ -1,4 +1,4 @@
-import type { AccessLevel, ChangeRequest, CrStatus, MappingType, Me, Operation } from './types';
+import type { AccessLevel, ChangeRequest, CrStatus, MappingType, Me, Operation, RecordType, Snapshot } from './types';
 
 export const isAdmin = (me: Me) => me.level === 'ADMIN';
 export const isAuditor = (me: Me) => me.level === 'AUDITOR';
@@ -29,6 +29,42 @@ export const mappingLabel: Record<MappingType, string> = {
   MULTI: 'One-to-many',
   PTR: 'PTR',
 };
+
+export interface RecordTypeInfo {
+  type: RecordType;
+  title: string;
+  desc: string;
+  /** Label and placeholder for the value inputs of CNAME / MX / TXT / NS / SRV. */
+  valueLabel?: string;
+  placeholder?: string;
+  domainPlaceholder?: string;
+}
+
+export const RECORD_TYPES: RecordTypeInfo[] = [
+  { type: 'A', title: 'A', desc: 'Domain → IPv4 address(es)' },
+  { type: 'AAAA', title: 'AAAA', desc: 'Domain → IPv6 address(es)' },
+  { type: 'CNAME', title: 'CNAME', desc: 'Alias → one target name', valueLabel: 'Target name', placeholder: 'app.bank.example', domainPlaceholder: 'www.app.bank.example' },
+  { type: 'MX', title: 'MX', desc: 'Mail servers for a domain', valueLabel: 'Preference and mail server', placeholder: '10 mail1.bank.example', domainPlaceholder: 'bank.example' },
+  { type: 'TXT', title: 'TXT', desc: 'Text (SPF, DMARC, verification)', valueLabel: 'Text (max 255 characters each)', placeholder: 'v=spf1 mx -all', domainPlaceholder: 'bank.example or _dmarc.bank.example' },
+  { type: 'NS', title: 'NS', desc: 'Name servers (delegation)', valueLabel: 'Name server', placeholder: 'ns1.bank.example', domainPlaceholder: 'sub.bank.example' },
+  { type: 'SRV', title: 'SRV', desc: 'Service location', valueLabel: 'Priority weight port target', placeholder: '10 5 5060 sip1.bank.example', domainPlaceholder: '_sip._tcp.bank.example' },
+  { type: 'PTR', title: 'PTR', desc: 'IPv4 / IPv6 address → domain' },
+];
+
+export const usesValues = (t: RecordType) => t !== 'A' && t !== 'AAAA' && t !== 'PTR';
+
+/** What a record points to, as a list: addresses, the PTR target, or the type's values. */
+export function pointsTo(r: { recordType?: RecordType; ips?: string[]; values?: string[]; domain?: string }): string[] {
+  if (r.recordType === 'PTR') return r.domain ? [r.domain] : [];
+  if (r.recordType && usesValues(r.recordType)) return r.values ?? [];
+  return r.ips ?? [];
+}
+
+export function typeLabel(s: Pick<Snapshot, 'recordType' | 'mappingType'>): string | undefined {
+  if (!s.recordType) return s.mappingType && mappingLabel[s.mappingType];
+  if (s.recordType === 'A' || s.recordType === 'AAAA') return `${s.recordType} · ${s.mappingType ? mappingLabel[s.mappingType] : ''}`;
+  return s.recordType;
+}
 
 export const operationLabel: Record<Operation, string> = {
   CREATE: 'Create',
@@ -84,11 +120,16 @@ export function initials(name: string): string {
 }
 
 export function ptrNameFor(ip: string): string {
+  if (ip.includes(':')) return IPV6_RE.test(ip.trim()) ? 'ip6.arpa name is worked out by the portal' : '';
   const parts = ip.trim().split('.');
   return parts.length === 4 && parts.every((p) => p !== '') ? `${[...parts].reverse().join('.')}.in-addr.arpa` : '';
 }
 
 export const DOMAIN_RE = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
+/** Loose IPv6 check for the form; the server validates and normalises. */
+export const IPV6_RE = /^(?=.*:)[0-9a-f:.]{2,45}$/i;
+/** Domain that may start with underscore labels (TXT, SRV owners such as _dmarc or _sip._tcp). */
+export const SERVICE_DOMAIN_RE = /^(?=.{1,253}$)(?:_[a-z0-9](?:[a-z0-9-]{0,60}[a-z0-9])?\.)*[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/i;
 export const IPV4_RE = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}$/;
 
 /** Toast text after a submit / approve. */

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { mappingLabel } from '../format';
+import { typeLabel, usesValues } from '../format';
 import type { RecordType, Snapshot } from '../types';
 
 interface Row {
@@ -61,8 +61,12 @@ export default function CompareTable({
   const rows: Row[] = [];
   const add = (label: string, a?: string | null, b?: string | null) => rows.push({ label, left: text(a), right: text(b), changed: (a ?? '') !== (b ?? '') });
 
-  add('Mapping', left.mappingType && mappingLabel[left.mappingType], right.mappingType && mappingLabel[right.mappingType]);
-  if (ptr) {
+  add('Type', typeLabel({ recordType, mappingType: left.mappingType }), typeLabel({ recordType, mappingType: right.mappingType }));
+  if (usesValues(recordType)) {
+    add('Name', left.domain, right.domain);
+    const vals = ipCells(left.values ?? [], right.values ?? []);
+    rows.push({ label: recordType === 'CNAME' ? 'Target' : 'Values', left: vals.l, right: vals.r, changed: vals.changed });
+  } else if (ptr) {
     add('IP address', left.ips?.[0], right.ips?.[0]);
     add('PTR name', left.ptrName, right.ptrName);
     add('Points to', left.domain, right.domain);

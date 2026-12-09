@@ -34,8 +34,13 @@ These run through the same rules as the Spring Boot backend, ported to TypeScrip
   request; lockout after 5 failures (15 min); forced password change and password rules for local accounts.
 - **Permissions:** Read, Read + Write (own partitions only), Checker and Admin, checked on every call
   (the same URL rules as the real `SecurityConfig`).
-- **Partitions (F5 naming rule):** maker-checker, direct Checker/Admin changes, DNS validation (one-to-one,
-  one-to-many, PTR), versions v1.0 → v1.1 …
+- **Partitions (F5 naming rule):** maker-checker, direct Checker/Admin changes, versions v1.0 → v1.1 …
+- **All DNS record types:** A and AAAA (one-to-one or one-to-many), PTR (IPv4 or IPv6), CNAME, MX, TXT, NS and SRV,
+  with the same validation as the real portal's `DnsValidator`: names, addresses (IPv6 stored in canonical form), TTL,
+  MX `preference host`, SRV `priority weight port target` at `_service._proto.name`, TXT ≤ 255 printable characters,
+  up to 13 NS. Name rules: one active record per type and name, a CNAME cannot share its name with other records,
+  CNAME loops and chains over 16 are refused, and no CNAME at a zone apex. Records can be filtered by type and
+  searched by value.
 - **Scheduling:** only updates (modify) and Admin rollbacks can be scheduled; creating or deleting a record
   runs straight away or on approval. Scheduled jobs run only while the site role is Active, and a change goes
   stale if the record changed meanwhile.
@@ -53,6 +58,8 @@ It replaces what the real portal does with scripts and `.env`:
 - **Directory sign-in:** turn it on or off.
 - **Mock F5 failure suffix:** which domains the mock F5 rejects.
 - **Departments:** the list shown in the department dropdowns (`DEPARTMENTS` in the real portal).
+- **DNS zones:** zone apex names where a CNAME is refused (`DNS_ZONES` in the real portal; `bank.example` by default,
+  empty = check skipped).
 - **Export, import or reset:** export to a JSON file, import it in another browser, or reset to the sample data.
   *Reset demo data* is also on the sign-in page.
 
@@ -72,7 +79,7 @@ It replaces what the real portal does with scripts and `.env`:
 
 ```powershell
 npm install          # already done: node_modules was copied from ../portal/frontend
-npm test             # 66 end-to-end checks of the in-browser backend
+npm test             # 119 end-to-end checks of the in-browser backend
 npm run build        # type-check, build, then inline everything into dist/index.html
 npm run dev          # live development at http://localhost:5174
 ```

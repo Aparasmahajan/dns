@@ -7,7 +7,7 @@ import { levelLabel } from '../format';
 import type { AccessLevel, UserStatus } from '../types';
 
 interface DemoInfo {
-  settings: { siteRole: 'Active' | 'Standby'; ldapEnabled: boolean; f5FailSuffix: string; departments: string[] };
+  settings: { siteRole: 'Active' | 'Standby'; ldapEnabled: boolean; f5FailSuffix: string; departments: string[]; dnsZones: string[] };
   directory: { uid: string; name: string; email: string | null; portalStatus: UserStatus | null; portalLevel: AccessLevel | null }[];
   storageBytes: number;
   counts: { users: number; partitions: number; records: number; changeRequests: number; auditEvents: number };
@@ -20,6 +20,7 @@ export default function DemoPage() {
   const [form, setForm] = useState({ uid: '', name: '', email: '', password: '12345677' });
   const [suffix, setSuffix] = useState('');
   const [departments, setDepartments] = useState('');
+  const [zones, setZones] = useState('');
   const [confirmReset, setConfirmReset] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -30,6 +31,7 @@ export default function DemoPage() {
         setInfo(d);
         setSuffix(d.settings.f5FailSuffix);
         setDepartments(d.settings.departments.join('\n'));
+        setZones(d.settings.dnsZones.join('\n'));
       })
       .catch((e) => toast.error(errorMessage(e)));
 
@@ -64,6 +66,7 @@ export default function DemoPage() {
       setInfo(d);
       setSuffix(d.settings.f5FailSuffix);
       setDepartments(d.settings.departments.join('\n'));
+      setZones(d.settings.dnsZones.join('\n'));
       toast.success('Demo settings saved.');
       notifyChanged();
     } catch (err) {
@@ -234,6 +237,20 @@ export default function DemoPage() {
                   className="btn"
                   onClick={() => saveSettings({ departments: departments.split('\n').map((d) => d.trim()).filter(Boolean) })}
                   disabled={departments.split('\n').map((d) => d.trim()).filter(Boolean).join('\n') === s.departments.join('\n')}
+                >
+                  Save
+                </button>
+              </div>
+            </div>
+            <div className="field" style={{ marginTop: 18, marginBottom: 0 }}>
+              <label htmlFor="d-zones">DNS zones (zone apex names, one per line)</label>
+              <textarea id="d-zones" className="textarea mono" rows={3} value={zones} onChange={(e) => setZones(e.target.value)} placeholder="(none)" />
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginTop: 6 }}>
+                <span className="hint">A CNAME is refused at a zone apex (F5 K00527862). In the real portal this is DNS_ZONES in .env. Empty: the check is skipped.</span>
+                <button
+                  className="btn"
+                  onClick={() => saveSettings({ dnsZones: zones.split('\n').map((z) => z.trim()).filter(Boolean) })}
+                  disabled={zones.split('\n').map((z) => z.trim()).filter(Boolean).join('\n') === s.dnsZones.join('\n')}
                 >
                   Save
                 </button>

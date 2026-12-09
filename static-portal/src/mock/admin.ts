@@ -14,7 +14,7 @@ import {
   userDto,
   type Ctx,
 } from './context';
-import { clearSession, clone, nextId, nowIso, seedDb, storageBytes, type AccessReqRec, type Db, type UserRec } from './db';
+import { clearSession, clone, nextId, nowIso, seedDb, storageBytes, upgrade, type AccessReqRec, type Db, type UserRec } from './db';
 import { badRequest, conflict, forbidden, notFound } from './errors';
 import { clean, EMAIL_RE, m, normalizeUsername, paginate, PARTITION_RE, temporaryPassword, USERNAME_RE } from './rules';
 import { hashPassword } from './sha256';
@@ -413,7 +413,7 @@ export function listAudit(ctx: Ctx) {
 export function demoInfo(ctx: Ctx) {
   const db = ctx.db;
   return {
-    settings: { siteRole: db.settings.siteRole, ldapEnabled: db.settings.ldapEnabled, f5FailSuffix: db.settings.f5FailSuffix, departments: db.settings.departments },
+    settings: { siteRole: db.settings.siteRole, ldapEnabled: db.settings.ldapEnabled, f5FailSuffix: db.settings.f5FailSuffix, departments: db.settings.departments, dnsZones: db.settings.dnsZones },
     directory: [...db.directory]
       .sort((a, b) => a.uid.localeCompare(b.uid))
       .map((d) => {
@@ -465,11 +465,18 @@ export function updateDemoSettings(ctx: Ctx) {
       .filter((d) => d && !seen.has(d.toLowerCase()) && seen.add(d.toLowerCase()))
       .slice(0, 200);
   }
+  if (Array.isArray(b.dnsZones)) {
+    const zones = b.dnsZones.map((z) => String(z).trim().toLowerCase().replace(/\.+$/, '')).filter(Boolean);
+    const bad = zones.find((z) => z.length > 253 || !/^[a-z0-9_]([a-z0-9_-]*[a-z0-9])?(\.[a-z0-9_]([a-z0-9_-]*[a-z0-9])?)*$/.test(z));
+    if (bad) throw badRequest(`'${bad}' is not a valid zone name, for example bank.example.`);
+    db.settings.dnsZones = [...new Set(zones)].slice(0, 200);
+  }
   audit(ctx, 'DEMO_SETTINGS_CHANGED', 'SUCCESS', 'SYSTEM', null, m({
     siteRole: before.siteRole !== db.settings.siteRole ? db.settings.siteRole : null,
     ldapEnabled: before.ldapEnabled !== db.settings.ldapEnabled ? db.settings.ldapEnabled : null,
     f5FailSuffix: before.f5FailSuffix !== db.settings.f5FailSuffix ? db.settings.f5FailSuffix : null,
     departments: JSON.stringify(before.departments) !== JSON.stringify(db.settings.departments) ? db.settings.departments : null,
+    dnsZones: JSON.stringify(before.dnsZones) !== JSON.stringify(db.settings.dnsZones) ? db.settings.dnsZones : null,
   }));
   return demoInfo(ctx);
 }
@@ -485,6 +492,7 @@ export function importData(ctx: Ctx): Db {
     throw badRequest('This file is not a DNS portal static-demo export.');
   }
   if (!data.users.some((u) => u.source === 'CONFIG' && u.level === 'ADMIN')) throw badRequest('The file has no Admin account.');
+  upgrade(data); // an export from an older static portal
   return data;
 }
 

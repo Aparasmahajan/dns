@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, CalendarClock, Check, CheckCircle2, Clock, Pause, Pencil, Play, RotateCcw, Send, X, XCircle, Zap } from 'lucide-react';
 import { api, errorMessage, notifyChanged } from '../api';
-import { changeLabel, fmtDateTime, mappingLabel, resultMessage, timeUntil } from '../format';
+import { changeLabel, fmtDateTime, resultMessage, timeUntil, typeLabel, usesValues } from '../format';
 import type { ChangeRequest, Snapshot } from '../types';
 import EditScheduleDialog from './EditScheduleDialog';
 import RecordForm from './RecordForm';
@@ -15,8 +15,19 @@ function rows(cr: ChangeRequest): { label: string; current?: string; proposed?: 
   const next: Snapshot = cr.proposed ?? {};
   const ptr = cr.recordType === 'PTR';
   const fmtTtl = (t?: number) => (t === undefined ? undefined : `${t} s`);
+  const type = (s: Snapshot) => (s.mappingType ? typeLabel({ recordType: cr.recordType, mappingType: s.mappingType }) : undefined);
+  if (usesValues(cr.recordType)) {
+    const list = [
+      { label: 'Type', current: type(prev), proposed: type(next) },
+      { label: 'Name', current: prev.domain, proposed: next.domain },
+      { label: cr.recordType === 'CNAME' ? 'Target' : 'Values', current: prev.values?.join(' | '), proposed: next.values?.join(' | ') },
+      { label: 'TTL', current: fmtTtl(prev.ttl), proposed: fmtTtl(next.ttl) },
+    ];
+    if (cr.operation === 'ROLLBACK' && prev.status === 'DELETED') list.push({ label: 'State', current: 'Deleted', proposed: 'Active (restored)' });
+    return list;
+  }
   const list = [
-    { label: 'Mapping', current: prev.mappingType && mappingLabel[prev.mappingType], proposed: next.mappingType && mappingLabel[next.mappingType] },
+    { label: 'Type', current: type(prev), proposed: type(next) },
     ptr
       ? { label: 'IP address', current: prev.ips?.[0], proposed: next.ips?.[0] }
       : { label: 'Domain', current: prev.domain, proposed: next.domain },

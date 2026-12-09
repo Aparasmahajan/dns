@@ -7,8 +7,8 @@ import DeleteRecordDialog from '../components/DeleteRecordDialog';
 import RecordDrawer from '../components/RecordDrawer';
 import RecordForm, { type RecordFormMode } from '../components/RecordForm';
 import { useToast } from '../components/Toast';
-import { Empty, Loading, MappingTag, Pager } from '../components/ui';
-import { canWrite, fmtDateTime, resultMessage, timeAgo } from '../format';
+import { Empty, Loading, Pager, TypeTag } from '../components/ui';
+import { RECORD_TYPES, canWrite, fmtDateTime, pointsTo, resultMessage, timeAgo } from '../format';
 import type { ChangeRequest, DnsRecord, Group, Page } from '../types';
 
 export default function RecordsPage() {
@@ -19,6 +19,7 @@ export default function RecordsPage() {
   const q = params.get('q') ?? '';
   const groupId = params.get('groupId') ?? '';
   const type = params.get('type') ?? '';
+  const recordType = params.get('recordType') ?? '';
   const status = params.get('status') === 'DELETED' ? 'DELETED' : '';
   const page = Number(params.get('page') ?? '0');
 
@@ -69,6 +70,7 @@ export default function RecordsPage() {
     if (q) query.set('q', q);
     if (groupId) query.set('groupId', groupId);
     if (type) query.set('type', type);
+    if (recordType) query.set('recordType', recordType);
     if (status) query.set('status', status);
     api
       .get<Page<DnsRecord>>(`/api/records?${query}`)
@@ -80,7 +82,7 @@ export default function RecordsPage() {
     return () => {
       alive = false;
     };
-  }, [q, groupId, type, status, page, reload, toast]);
+  }, [q, groupId, type, recordType, status, page, reload, toast]);
 
   function handleDone(cr: ChangeRequest) {
     setForm(null);
@@ -119,7 +121,7 @@ export default function RecordsPage() {
         <div className="toolbar">
           <div className="search-box">
             <Search size={16} />
-            <input className="input" placeholder="Search domain or IP" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search records" />
+            <input className="input" placeholder="Search name, IP or value" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search records" />
           </div>
           <select className="select" value={groupId} onChange={(e) => update({ groupId: e.target.value })} aria-label="Filter by partition">
             <option value="">All my partitions</option>
@@ -129,10 +131,18 @@ export default function RecordsPage() {
               </option>
             ))}
           </select>
+          <select className="select" value={recordType} onChange={(e) => update({ recordType: e.target.value })} aria-label="Filter by record type">
+            <option value="">All record types</option>
+            {RECORD_TYPES.map((t) => (
+              <option key={t.type} value={t.type}>
+                {t.title}
+              </option>
+            ))}
+          </select>
           <select className="select" value={type} onChange={(e) => update({ type: e.target.value })} aria-label="Filter by mapping type">
-            <option value="">All mapping types</option>
-            <option value="SINGLE">One-to-one (A)</option>
-            <option value="MULTI">One-to-many (A)</option>
+            <option value="">All mappings</option>
+            <option value="SINGLE">One value (1→1)</option>
+            <option value="MULTI">Several values (1→many)</option>
             <option value="PTR">PTR (reverse)</option>
           </select>
           <select className="select" value={status} onChange={(e) => update({ status: e.target.value })} aria-label="Active or deleted records">
@@ -148,7 +158,7 @@ export default function RecordsPage() {
             <Empty title="No deleted records" icon={<SearchX size={34} />}>
               Deleted records keep their version history and can be restored by the Admin.
             </Empty>
-          ) : q || groupId || type ? (
+          ) : q || groupId || type || recordType ? (
             <Empty title="No records match these filters" icon={<SearchX size={34} />} />
           ) : (
             <Empty title="No DNS records yet">{writable ? 'Use “New DNS record” to add the first one.' : 'Records will appear here once they are added.'}</Empty>
@@ -176,16 +186,16 @@ export default function RecordsPage() {
                       {r.ptrName && <div className="cell-sub mono">{r.ptrName}</div>}
                     </td>
                     <td>
-                      <MappingTag type={r.mappingType} />
+                      <TypeTag type={r.recordType} mapping={r.mappingType} />
                     </td>
                     <td>
-                      {r.recordType === 'PTR' ? (
-                        <span className="mono">{r.domain}</span>
+                      {r.recordType === 'PTR' || r.recordType === 'CNAME' ? (
+                        <span className="mono">{pointsTo(r)[0]}</span>
                       ) : (
                         <div className="ip-list">
-                          {r.ips.map((ip) => (
-                            <span key={ip} className="ip-chip">
-                              {ip}
+                          {pointsTo(r).map((v) => (
+                            <span key={v} className="ip-chip" title={v}>
+                              {v.length > 60 ? `${v.slice(0, 57)}…` : v}
                             </span>
                           ))}
                         </div>
